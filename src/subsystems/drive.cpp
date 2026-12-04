@@ -22,7 +22,7 @@ namespace drive{
     // Odom system sensors (put in new file later?)
     pros::Imu imu(11);
     pros::Rotation vertical_sensor(-20);
-    lemlib::TrackingWheel vert_tw(&vertical_sensor, lemlib::Omniwheel::NEW_2, -1);
+    lemlib::TrackingWheel vert_tw(&vertical_sensor, 1.96, -1);
     // Group odom components
     lemlib::OdomSensors sensors(&vert_tw, // vertical tracking wheels
                             nullptr,    // set to nullptr as we are using IMEs
@@ -37,9 +37,9 @@ namespace drive{
             pros::delay(200);
         }
     }
-    lemlib::ControllerSettings lateral_controller(6, // proportional gain (kP)
+    lemlib::ControllerSettings lateral_controller(5, // proportional gain (kP)
                                               0, // integral gain (kI)
-                                              0, // derivative gain (kD)
+                                              35, // derivative gain (kD)
                                               0, // anti windup
                                               1, // small error range, in inches
                                               100, // small error range timeout, in milliseconds
