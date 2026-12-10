@@ -60,15 +60,18 @@ namespace intake{
     }
 
     
-    void cascade_time(cascade_pose, uint32_t millisec){
-        if (cascade_pose::raise){
+    void cascade_time(cascade_pose pose, int millisec){
+        if (pose == cascade_pose::raise){
             cascade.move_voltage(12000);
             pros::delay(millisec);
             cascade.move_voltage(0);
         }
-        else if (cascade_pose::lower){
+        else if (pose == cascade_pose::lower){
             cascade.move_voltage(-12000);
             pros::delay(millisec);
+            cascade.move_voltage(0);
+        }
+        else {
             cascade.move_voltage(0);
         }
     }
@@ -128,7 +131,7 @@ namespace intake{
                 //score macro 
                 else if (master.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
                         score_macro();
-                        }   
+                } 
                 // Not running intake
                 else {
                     // Claw automatically moves down --> parallel at certain cascade height

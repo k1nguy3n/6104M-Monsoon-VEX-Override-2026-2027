@@ -89,11 +89,11 @@ void autonomous() {
     // drive::chassis.turnToHeading(90, 500);
     // drive::chassis.moveToPose(-6, -6, 45, 1000);
 	//small_skills_auton();
-	right_auton();
+	//right_auton();
 	//left_PRELOAD_ONLY_auton();
 	//right_PRELOAD_ONLY_auton();
 	//still_working_big_skills_auton();
-
+	hopefully_less_ugly_skills();
 
 
 }

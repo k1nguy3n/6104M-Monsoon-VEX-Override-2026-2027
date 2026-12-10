@@ -20,7 +20,7 @@ namespace intake {
 
     void intake_time (uint32_t millisec);
     void move_cascade(float height);
-    void cascade_time(cascade_pose, uint32_t millisec);
+    void cascade_time(cascade_pose, int millisec);
 
     //controller + initialization funcs
     void init();
